@@ -147,11 +147,9 @@ export function cleanCode(s) {
 }
 
 export function requirePin(req, res) {
+  // APP_PIN is optional. Leave it unset and anyone with the link can use the app.
   const pin = process.env.APP_PIN;
-  if (!pin) {
-    res.status(500).json({ error: "Server is missing APP_PIN." });
-    return false;
-  }
+  if (!pin) return true;
   const given = String(req.headers["x-app-pin"] || "");
   const a = Buffer.from(given);
   const b = Buffer.from(pin);

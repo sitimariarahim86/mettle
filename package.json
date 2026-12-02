@@ -7,6 +7,6 @@
   "engines": { "node": ">=18" },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "dev:mock": "MOCK=1 APP_PIN=1234 node scripts/dev.mjs"
+    "dev:mock": "MOCK=1 node scripts/dev.mjs"
   }
 }

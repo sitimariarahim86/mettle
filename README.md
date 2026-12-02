@@ -19,7 +19,7 @@ api/_lib/        Google Sheets client (service-account JWT, no dependencies) and
 scripts/dev.mjs  local server that runs the same API
 ```
 
-There are no npm dependencies and no build step. Everyone using the app shares one PIN (`APP_PIN`).
+There are no npm dependencies and no build step. There is no login: anyone with the app link can send and remove jobs and see the week's totals, so share the link only with people who should have it. To add a PIN later, set `APP_PIN` in Vercel.
 
 ## Deploy to Vercel (one time, about 15 minutes)
 
@@ -29,16 +29,15 @@ There are no npm dependencies and no build step. Everyone using the app shares o
    3. APIs & Services > Credentials > Create credentials > **Service account**. Give it any name, skip the optional steps.
    4. Open the service account > Keys > Add key > Create new key > **JSON**. A file downloads. Keep it private.
 2. **Share the billing Google Sheet** with the service account's email (it ends in `iam.gserviceaccount.com`) as **Editor**.
-3. **Import this repo in Vercel**: [vercel.com/new](https://vercel.com/new) > pick `sitimariarahim86/mettle` > leave Framework as "Other" > before deploying, open **Environment Variables** and add:
+3. **Import this repo in Vercel**: [vercel.com/new](https://vercel.com/new) > pick `sitimariarahim86/mettle` > leave Framework as "Other" > before deploying, open **Environment Variables** and add these three:
 
    | Name | Value |
    |---|---|
    | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | `client_email` from the JSON file |
    | `GOOGLE_PRIVATE_KEY` | `private_key` from the JSON file (the whole thing, including `-----BEGIN PRIVATE KEY-----`) |
    | `SHEET_ID` | the long ID in the sheet link: `docs.google.com/spreadsheets/d/<SHEET_ID>/edit` |
-   | `APP_PIN` | a PIN to give your husband, e.g. 6 digits |
 
-4. Click **Deploy**. Open the address Vercel gives you, enter the PIN, and send a test job.
+4. Click **Deploy**. Open the address Vercel gives you and send a test job.
 
 ## Install on a phone
 
@@ -48,7 +47,7 @@ There are no npm dependencies and no build step. Everyone using the app shares o
 ## Run locally
 
 ```bash
-npm run dev:mock   # sample data, PIN 1234, http://localhost:3000
+npm run dev:mock   # sample data, http://localhost:3000
 npm run dev        # real sheet, reads .env (copy .env.example)
 ```
 
@@ -56,4 +55,4 @@ npm run dev        # real sheet, reads .env (copy .env.example)
 
 - The workbook's Messages sheet holds 60 lines per week. Start each week by changing the date on **Setup** and clearing last week's lines in **Messages** column A.
 - Jobs dated outside the week on Setup show as "Not this week" until the week changes.
-- To change the PIN, change `APP_PIN` in Vercel and redeploy; phones will ask for the new PIN.
+- Optional PIN: add `APP_PIN` in Vercel and redeploy; phones will then ask for it once.

@@ -8,6 +8,7 @@ const store = {
 };
 
 let pin = store.get("mj-pin") || "";
+let pinNeeded = false; // only true when the server has APP_PIN set
 let codes = [];
 let client = store.get("mj-client");
 let tab = store.get("mj-tab") || "add";
@@ -25,7 +26,7 @@ async function api(path, opts = {}) {
   if (!navigator.onLine) throw new Error("You're offline. Connect to the internet and try again.");
   const res = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", "x-app-pin": pin, ...(opts.headers || {}) } });
   const data = await res.json().catch(() => ({}));
-  if (res.status === 401) { logout("That PIN didn't work. Enter it again."); throw new Error("Wrong PIN."); }
+  if (res.status === 401) { pinNeeded = true; logout(pin ? "That PIN didn't work. Enter it again." : ""); throw new Error("PIN needed."); }
   if (!res.ok) throw new Error(data.error || "Something went wrong (" + res.status + ").");
   return data;
 }
@@ -35,7 +36,7 @@ function show(view) {
   const authed = view !== "pin";
   $("view-pin").hidden = authed;
   $("tabs").hidden = !authed;
-  $("logout").hidden = !authed;
+  $("logout").hidden = !authed || !pinNeeded;
   $("view-add").hidden = view !== "add";
   $("view-list").hidden = view !== "add";
   $("view-week").hidden = view !== "week";
@@ -145,7 +146,7 @@ async function loadJobs() {
       li.appendChild(right);
       ul.appendChild(li);
     });
-  } catch (err) { if (pin) showStatus(err.message); }
+  } catch (err) { if (!$("view-pin").hidden) return; showStatus(err.message); }
 }
 $("reloadjobs").onclick = loadJobs;
 
@@ -179,7 +180,7 @@ async function loadWeek() {
       const ok = el("td"); ok.appendChild(el("span", "pill " + (s.confirmed ? "done" : "new"), s.confirmed ? "Yes" : "No")); r.appendChild(ok);
       t.appendChild(r);
     });
-  } catch (err) { if (pin) showStatus(err.message); }
+  } catch (err) { if ($("view-pin").hidden) showStatus(err.message); }
   $("refresh").disabled = false;
 }
 $("refresh").onclick = loadWeek;
@@ -193,7 +194,6 @@ if ("serviceWorker" in navigator) window.addEventListener("load", () => navigato
 
 // ---------- boot ----------
 (async () => {
-  if (!pin) return show("pin");
   try { await loadCodes(); show(tab); }
-  catch (err) { if (pin) { show(tab); showStatus(err.message); } }
+  catch (err) { if (!pinNeeded) { show(tab); showStatus(err.message); } }
 })();
