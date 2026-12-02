@@ -1,0 +1,12 @@
+{
+  "name": "mettle-jobs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Installable job-entry app for Mettle Logistics that writes jobs into the weekly billing Google Sheet.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:mock": "MOCK=1 APP_PIN=1234 node scripts/dev.mjs"
+  }
+}

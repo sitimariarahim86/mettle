@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mettle Jobs</title>
+<meta name="description" content="Send Mettle Logistics jobs straight into the weekly billing sheet.">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mettle Jobs">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><img src="/icons/icon.svg" alt="" width="28" height="28"> Mettle <span>Jobs</span></h1>
+    <nav class="tabs" role="tablist" id="tabs" hidden>
+      <button role="tab" id="tab-add" aria-selected="true">Add job</button>
+      <button role="tab" id="tab-week" aria-selected="false">This week</button>
+    </nav>
+  </header>
+
+  <div id="status" class="toast err" role="alert" hidden></div>
+
+  <!-- PIN -->
+  <section id="view-pin" class="card" hidden>
+    <h2>Enter the app PIN</h2>
+    <p class="hint">Ask Maria for the PIN. You only need to enter it once on this phone.</p>
+    <form id="pinform" class="field">
+      <label for="pin">PIN</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+      <button class="btn" type="submit">Continue</button>
+    </form>
+  </section>
+
+  <!-- ADD JOB -->
+  <section id="view-add" class="card" hidden>
+    <div class="field">
+      <span class="lbl">Client</span>
+      <div class="chips" id="clients"></div>
+    </div>
+    <div class="field">
+      <label for="job">Job</label>
+      <select id="job"></select>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date">
+      </div>
+      <div class="field">
+        <label for="qty" id="qtylbl">How many people</label>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="One less">−</button>
+          <input id="qty" type="number" inputmode="decimal" min="0" step="0.25" value="1">
+          <button type="button" id="plus" aria-label="One more">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="note">Time or PO (optional)</label>
+      <input id="note" type="text" maxlength="40" placeholder="9.30am PO4512">
+    </div>
+    <div class="preview"><span id="pvline">—</span><span id="pvamt"></span></div>
+    <button class="btn" id="send">Send job</button>
+    <div id="sendmsg" class="toast" hidden></div>
+    <p class="hint">Standing jobs (WH, ILL, CEN, NUS, A-SUM) are already counted Monday to Friday. Only send one if the number changes. Use 0 for no work that day.</p>
+  </section>
+
+  <section id="view-list" class="card" hidden>
+    <div class="headrow">
+      <h2>Jobs on the sheet</h2>
+      <button class="btn ghost" id="reloadjobs">Refresh</button>
+    </div>
+    <ul class="jobs" id="joblist"></ul>
+  </section>
+
+  <!-- THIS WEEK -->
+  <section id="view-week" class="card" hidden>
+    <div class="headrow">
+      <h2 id="weektitle">This week</h2>
+      <button class="btn ghost" id="refresh">Refresh</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <ul class="checks" id="checks"></ul>
+    <div class="tablewrap"><table id="sumtable"></table></div>
+    <p class="hint">Confirm each service with Y in the "Confirmed by husband?" column on the Week Summary sheet. Change the week on the Setup sheet.</p>
+  </section>
+
+  <footer>
+    <button class="linkbtn" id="install" hidden>Install app</button>
+    <button class="linkbtn" id="logout" hidden>Change PIN</button>
+  </footer>
+</div>
+<script src="/app.js" defer></script>
+</body>
+</html>

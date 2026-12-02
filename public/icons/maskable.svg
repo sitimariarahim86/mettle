@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed version for Android adaptive icons: artwork kept inside the central safe zone. -->
+  <rect width="512" height="512" fill="#1f3a5f"/>
+  <g transform="translate(256 262) scale(.78) translate(-256 -262)">
+    <path d="M136 352V168h52l68 84 68-84h52v184h-52V256l-68 80-68-80v96z" fill="#f2a900"/>
+    <rect x="136" y="378" width="240" height="18" rx="9" fill="#f2a900" opacity=".55"/>
+  </g>
+</svg>
